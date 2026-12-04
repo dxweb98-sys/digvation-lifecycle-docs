@@ -27,4 +27,12 @@ core/**
 
 infra/**
 !infra/**/
-!infra/**/AGENTS.md.playwright-mcp/
+!infra/**/AGENTS.md
+
+# Local tooling and nested repositories - never tracked here
+/.playwright-mcp/
+/.worktrees/
+/business/digvation-business-runtime/
+/business/digvation-business-web/
+/core/core-v2/
+/core/digvation-core-ui/
