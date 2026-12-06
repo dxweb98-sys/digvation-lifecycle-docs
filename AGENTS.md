@@ -268,6 +268,8 @@ If approved:
 - follow the accepted-feature finalization flow in `standards/DELIVERY_RELEASE_STANDARD.md`;
 - feature approval does not authorize production deployment.
 
+Every repository follows the review and commit protocol in `standards/DELIVERY_RELEASE_STANDARD.md` §6A: the review report fields, explicit product-owner approval before any commit or push, pre-commit checks and the staged-file refusals, the commit message and push rules, and the fixed `COMMIT SUMMARY`.
+
 ## 7. Git cleanliness
 
 A dirty tree is normal during active work.
@@ -586,3 +588,16 @@ Rules:
 - Missing graph results are not proof that code or dependencies do not exist.
 - AGENTS.md, lifecycle standards, accepted architecture, source code, Git state,
   and tests remain authoritative.
+
+<!-- CODEGRAPH_START -->
+## CodeGraph
+
+In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
+
+- **MCP tool** (when available): `codegraph_codegraph_explore` answers most code questions in one call — the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source. If it's listed but deferred, load it by name via tool search.
+- **Shell** (always works): `codegraph explore "<symbol names or question>"` prints the same output.
+
+If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
+
+OpenCode puts the MCP server's key in front of each tool's name, so it lists this tool as `codegraph_codegraph_explore` where other agents list `codegraph_explore`; if the server is registered under another key, that key replaces the first `codegraph_`.
+<!-- CODEGRAPH_END -->

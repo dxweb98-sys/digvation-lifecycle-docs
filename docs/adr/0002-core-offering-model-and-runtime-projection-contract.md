@@ -1,9 +1,46 @@
 # ADR 0002: CORE Offering Model and Runtime Projection Contract
 
-- **Status:** Accepted (2026-11-01).
+- **Status:** **Amended (2026-11-23)** — partly superseded by CORE functional specification v1.24, partly descoped pending re-approval. See [Amendment](#amendment-2026-11-23); the tables below keep their meaning only where that section says so. Originally Accepted (2026-11-01).
 - **Refines:** [ADR 0001](0001-commercial-offerings-and-operational-applications.md) implementation step 4; resolves its gates G1 and G2.
 - **Scope:** Ecosystem architecture and the CORE → Runtime integration contract. Not implementation authority: each [work unit](#implementation-work-units) needs its own approval.
-- **Evidence:** CORE `digvation-core-dev` `49c591e5` and Runtime `dev` `25f49078`, verified 2026-11-01.
+- **Evidence:** CORE `digvation-core-dev` `49c591e5` and Runtime `dev` `25f49078`, verified 2026-11-10 era state on 2026-11-01, and re-read against CORE `refactor/core-clean` `a1d13f0` on 2026-11-23.
+
+## Amendment (2026-11-23)
+
+The product owner decided the CORE domain model and the CORE scope on 2026-11-23 (specification v1.24, decisions D11 to D19 and section 8). Three things follow for this ADR. Nothing here rewrites the vocabulary layers of ADR 0001; those still hold.
+
+### Superseded — replaced by a newer decision
+
+| This ADR | Was | Now | Authority |
+| --- | --- | --- | --- |
+| G1, D3, and the "Client-scoped shared add-ons" section | Add-ons shared per client, billed once per client, held as `ClientAddOn(clientId, addOnOfferingId)`, with four shared packages | **An add-on is held per brand, through that brand's service.** Brand A may hold one that brand B does not, also inside one client and one group; there is no client-wide add-on and no cross-brand holding. The four package groupings are catalog content, not a model rule, and are not adopted as client-scoped | spec D13, §8 of `CORE_DOMAIN_MODEL.md` (DM-5/DM-10) |
+| The `Subscription`/`ClientProduct` naming throughout | Contract and holding names of the old branch | **`Contract`, `contract term`, `contract add-on` and `client service`** are the CORE names; a contract belongs to one client service, and a contract add-on is priced per held add-on | spec 3.4, 3.5 |
+| D5 ("an offering keeps following the operator-set `ClientProduct` status") | Status set by an operator on the holding | **The service status follows its contract** (PENDING/TRIAL/ACTIVE/SUSPENDED/EXPIRED/CANCELLED drive it), with manual transitions needing a reason | spec 3.5 rules |
+| "A client may serve a domain from at most one Installation per environment" | Domain-level single-installation rule | The current rule is narrower and stated per service: **a service is hosted by at most one non-decommissioned installation per environment.** The domain-level form returns only with the projection work below | spec 3.7 |
+
+### Descoped — not rejected, but not authority until re-approved
+
+The Runtime half of this ADR is the projection and delivery machinery that CORE no longer holds as a contract (spec v1.24 section 8.1 and 8.2). It stays recorded here as the direction, and **none of it may be implemented before that work is re-approved**:
+
+- the offering model tables `ProductDomainGrant` and `ProductApplicationGrant`, the code vocabularies mirrored with Runtime, and the mapping-change guard (work unit 1);
+- the Resolution formula and everything about effective-set computation;
+- the installation-centered `RuntimeBinding`/`InstallationProductBinding`/`InstallationGrandfatheredGrant` model and its expand/contract migration (work units 4, 6, 7);
+- the Projection contract v1/v2 table, the sequence with Runtime, and work unit 5.
+
+Two consequences worth naming. First, under the 2026-11-23 direction an **imported manifest is the authority** for what runs and a CORE-built one is only a comparison, so this ADR's assumption that CORE computes and emits the effective set to Runtime is no longer the planned shape (spec D18). Second, `Application` is not a CORE catalog entity in v1.24 (3.2 descopes it with the mapping); the application *layer* of ADR 0001 remains real ecosystem vocabulary, it simply has no CORE table yet.
+
+### Still valid
+
+- **ADR 0001's four layers** — commercial offering, domain grant, application grant, capability — and the rule that an offering code is never used as a Runtime product code. CORE still resolves entitlement from products, selected features and held add-ons of services (spec 3.2, 3.4).
+- **D2**: catalog statuses move through the catalog lifecycle, never by seed.
+- **D4**: `BUSINESS_ANALYTICS` is not included in POS Salon; that is catalog content and stands.
+- The **capability-inclusion distinction** (`INCLUDED` always on and not sellable, `COMPATIBLE` may be granted) — kept in spec 3.2, and it is what makes "self vs add-on" a per-product catalog decision (D13).
+- **Quantity limits stay reserved.** v1.24 does not model outlets, users or storage limits; the placeholder in "Quantity limits (reserved)" remains the right place for that decision.
+- The **compatibility guard idea** in general: a grant only means something against a product that supports it. Where it was enforced through the projection, enforcement now waits for that work.
+
+### Work-unit status after this amendment
+
+Units 1, 2, 3, 4, 5, 6 and 7 are all **not approved** as written: unit 3 is superseded, units 1, 2, 4, 5, 6, 7 are descoped. CORE's approved build order is specification v1.24 section 5. If the projection work returns, it returns as its own ADR revision against the direction above, not as these units resumed unchanged.
 
 ## Context
 

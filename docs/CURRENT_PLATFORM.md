@@ -26,7 +26,7 @@ Statuses: `IMPLEMENTED`, `IN_PROGRESS`, `PLANNED`, `DEFERRED`, `DEPRECATED`, `UN
 | Business Runtime | `v1.6.1` = `main` `f91f3a78`, released 2026-10-23. `dev` has no commits that `main` lacks. | Production image publish workflow succeeded 2026-10-23. Client Installation rollout: `UNVERIFIED` (no canonical Installation record). |
 | Business Web | `v1.6.1` = `main` `d7e3234c`, released 2026-10-23. `dev` has no commits that `main` lacks. | Same as Runtime: images published; rollout `UNVERIFIED`. |
 | Workshop lane (Runtime/Web `dev-workshop`) | Not in any release. Runtime `dev-workshop` head `3777e99a` (2026-09-30). | None. |
-| CORE API (`core-v2`) / CORE UI | No GitHub releases. Active integration branches `digvation-core-dev` / `digvation-core-ui-dev`. | `UNVERIFIED`. |
+| CORE API (`core-v2`) / CORE UI | No GitHub releases. Integration branch `digvation-core-dev` (old model, reference only); the active rebuild is `core-v2` `refactor/core-clean` `00920dc` and `digvation-core-ui` `refactor/core-ui-clean` (2026-11-23). | `UNVERIFIED`. |
 | Infrastructure | No releases. Dedicated lifecycle tooling on `feat/dedicated-lifecycle-source`; canonical Installation records only for `dgv-lab` (`lab-0.1.0`, `lab-0.1.1`). | Lab only. |
 
 Release flow and gates: [DELIVERY_RELEASE_STANDARD.md](../standards/DELIVERY_RELEASE_STANDARD.md).
@@ -77,7 +77,7 @@ Unless a row says otherwise, Implementation = `IMPLEMENTED` with source in Runti
 | Workshop (intake, Work Orders, mechanic assignment, lines, billing validation) | [WORKSHOP](../scopes/WORKSHOP.md) | `IMPLEMENTED` subset on `dev-workshop` only; not in `v1.6.1`. Finance/invoicing/reporting integration: `PLANNED` | Runtime `dev-workshop` `src/modules/workshop` |
 | Scheduling (Service Appointment) | [SCHEDULING](../scopes/SCHEDULING.md) | `PLANNED` (scope status `NEXT`). No Runtime module on `main`, `dev`, or `dev-workshop` | Runtime module listing, 2026-10-27 |
 | Inventory | [INVENTORY](../scopes/INVENTORY.md) | `PLANNED` | No Runtime module |
-| CORE control plane (clients, products/capabilities, subscriptions, installations, runtime binding, deployment operations) | [ECOSYSTEM_ARCHITECTURE](../standards/ECOSYSTEM_ARCHITECTURE.md) §3 | `IN_PROGRESS`: modules on `digvation-core-dev`, unreleased | `core/core-v2/src/modules` |
+| CORE control plane (clients, products/capabilities, subscriptions, installations, runtime binding, deployment operations) | [ECOSYSTEM_ARCHITECTURE](../standards/ECOSYSTEM_ARCHITECTURE.md) §3 | `IN_PROGRESS` on `refactor/core-clean`: identity, RBAC, invitations, authorization audit and a reduced `Client` exist; catalog, client services, contracts, billing, installations and the monitoring read surface are contracted but not built; runtime binding, deployment operations, entitlement manifests and telemetry intake are `DEFERRED` by the product owner (descoped) | `core/core-v2` `refactor/core-clean` `00920dc` verified 2026-11-23; spec v1.24 §5 and §8; ADR 0002 amended `ebfd5f4` |
 | Dedicated entitlement without CORE | ECOSYSTEM_ARCHITECTURE §13 | `IMPLEMENTED`: Runtime reads a deployment manifest (`entitlements.*.yml`) in Dedicated mode | Runtime `src/config/entitlement-manifest.ts` |
 | Dedicated Installation tooling (`dgvctl`, dedicated lifecycle) | [INFRASTRUCTURE_STANDARD](../standards/INFRASTRUCTURE_STANDARD.md) | `IN_PROGRESS` on `feat/dedicated-lifecycle-source` | `infra/digvation-infrastructure` |
 
