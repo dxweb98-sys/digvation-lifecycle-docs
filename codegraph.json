@@ -1,0 +1,8 @@
+{
+  "includeIgnored": [
+    "/business/digvation-business-runtime/",
+    "/business/digvation-business-web/",
+    "/core/core-v2/",
+    "/core/digvation-core-ui/"
+  ]
+}

@@ -32,6 +32,10 @@ infra/**
 # Local tooling and nested repositories - never tracked here
 /.playwright-mcp/
 /.worktrees/
+/.codegraph/
+/.vscode/
+/node_modules/
+/.pnpm-store/
 /business/digvation-business-runtime/
 /business/digvation-business-web/
 /core/core-v2/
