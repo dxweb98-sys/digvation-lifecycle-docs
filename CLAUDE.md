@@ -45,6 +45,10 @@ Do not rerun classification, competitor research, or accepted architecture analy
 
 - Default effort: **MEDIUM**, subject to the global model-routing rules. Escalate only for genuine architecture ambiguity, security, financial integrity, difficult migration/concurrency, or cross-domain contracts.
 - Use the **smallest authoritative context** sufficient to decide and implement safely.
+- Follow the efficient task routing in `AGENTS.md` §12: use installed `ponytail`
+  for coding work when available, then load applicable specialist skills without
+  skipping any mandatory skill. Do not load unrelated skills or duplicate graph
+  queries merely because several tools are available.
 - Never begin with a broad workspace/repository scan, recursive directory inspection, or a giant source dump.
 - Search exact symbols, callers, routes, policies, schemas, and affected tests. Expand only when a proven call path or dependency requires it.
 - Do not reread unchanged files; do not inspect sibling repositories without a concrete cross-repository dependency.
@@ -61,7 +65,9 @@ When context becomes large, compact only: objective, accepted constraints, affec
 
 Preferred discovery order:
 
-1. Codebase Memory MCP / Graphify / relevant repository graph when available.
+1. Codebase Memory MCP for the owning repository when available; use CodeGraph
+   for useful indexed source/call context and Graphify for relevant architecture
+   or cross-document questions, without repeating the same query by default.
 2. Exact symbol/module/route/component/interface/test queries.
 3. Callers/callees, dependencies, ownership, and change impact.
 4. Targeted source ranges and current repository evidence.
@@ -87,7 +93,8 @@ Before editing, inspect the relevant local branch/worktree and baseline as requi
 Discover actual installed tool capabilities; never invent tool names, access rights, results, or completed validations.
 
 - **GitHub MCP:** Use when remote branch/head SHA, PRs/review, workflow CI, commits, or remote source are material. Do not substitute old handoff SHAs for fresh GitHub evidence.
-- **Graphify / Codebase Memory:** Use for targeted structural discovery and impact, not as a replacement for source verification.
+- **Codebase Memory / CodeGraph / Graphify:** Choose the focused graph tool for the question under §4; verify material findings against current source.
+- **Architecture:** Apply the installed `architecture` skill for material unresolved design decisions or requested architecture reviews under `AGENTS.md` §17; do not create documents or tracker tasks outside the applicable gates.
 - **External research / REA:** Follow the global research and security gate. Do not auto-install or execute untrusted binaries; no access-control bypass, private-data collection, or secret exposure.
 - **Frontend/UI/UX:** For changes to visual appearance, layout, forms, states, interactions, or responsive behavior, **discover → read → genuinely apply both** `ui-ux-pro-max` and `frontend-design` when installed. Inspect existing Digvation Design System first; reuse `@digvation/ui`, Catalog/Transaction History patterns, and existing flows. Use focused UI tests and Playwright as appropriate. No Figma unless explicitly requested.
 - **Pure frontend structural work with no UI/UX change:** Use graph/architecture and focused regression tools; do not load design skills unnecessarily.

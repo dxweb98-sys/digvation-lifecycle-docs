@@ -377,6 +377,23 @@ Do not escalate because a task has many files.
 
 Do not spend tokens on broad audits when scope and ownership are already known.
 
+For efficient task routing:
+
+- Check available skill/tool descriptions first; load instructions only for skills
+  applicable to the task or explicitly required by this contract.
+- For coding work, use the installed `ponytail` skill when available, subject to
+  this contract and the user's scope. Apply relevant specialist skills as well.
+- For structural code discovery, start with Codebase Memory for the owning
+  repository; use CodeGraph when its index is available and its source or call
+  context is useful. Use Graphify for relevant architecture or cross-document
+  questions. Do not repeat the same query across all graphs by default.
+- Keep queries, source reads, and tool output focused; expand only when evidence,
+  coverage gaps, safety, or the requested behavior requires it. Verify material
+  graph findings against current source and run the required focused validation.
+- Token savings do not waive mandatory skills, applicable instructions, security,
+  source verification, or validation. If a tool or skill is unavailable, use the
+  appropriate targeted fallback and report the limitation when material.
+
 ## 13. Stop conditions
 
 Stop and report instead of guessing when:
@@ -463,6 +480,17 @@ Installed specialist skills are supporting capabilities under this contract, not
 The user does not need to explicitly name or invoke a skill when the task clearly matches its purpose.
 
 Use relevant installed skills automatically when they materially improve the requested work.
+
+### Architecture decisions
+
+For a requested architecture review or a material unresolved design decision, use
+the installed `architecture` skill when available after identifying ownership and
+inspecting relevant existing contracts and implementation. Compare viable options,
+trade-offs, risks, and unresolved decisions within the authorized scope. Do not
+invoke it for routine fixes or features whose design is already established.
+An ADR or other document remains subject to the documentation gate; creating
+tracker tasks or other external writes requires explicit authorization. The skill
+does not change domain authority, accepted architecture, or approval gates.
 
 ### UI / UX
 
