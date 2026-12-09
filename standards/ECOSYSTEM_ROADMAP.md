@@ -39,10 +39,10 @@ PARTIAL — ACCEPTED SUBSET DELIVERED, WIDER ENVELOPE BY EXPLICIT TASK
 - Workshop (separate dev-workshop lane)
 
 NEXT TO DEFINE / DELIVER BY EXPLICIT TASK
+- Inventory (scope approved 2026-12-03)
 - Scheduling (Service Appointment)
 
 PLANNED, NOT YET IMPLEMENTATION AUTHORITY
-- Inventory
 - later business domains
 ```
 

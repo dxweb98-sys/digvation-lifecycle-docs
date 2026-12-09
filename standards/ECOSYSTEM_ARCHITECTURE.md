@@ -233,6 +233,8 @@ The Operational experience may be delivered by more than one independently ident
 
 The offering → domain → application → capability model, deployment target, and prerequisites are defined in [ADR 0001](../docs/adr/0001-commercial-offerings-and-operational-applications.md).
 
+An application is justified by a different user, device, or way of working. Domain operational screens are domain-owned module packages that any application can host; where they appear is a tenant placement setting, and domain APIs never authorize on the host application ([ADR 0006](../docs/adr/0006-operational-application-composition-and-fact-integration.md)).
+
 ## 6. Experience composition authority
 
 Visible application capability is composed from authoritative context.

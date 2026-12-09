@@ -122,9 +122,20 @@ Verified in Runtime source on 2026-10-27 (`SaleStatus`, `SaleOperationalState`, 
 
 Indonesian presentation terms (Sesuaikan pesanan, Bayar sebagian, Antrian, Selesai, Dibatalkan) are mapped in [docs/LANGUAGE_AND_TERMINOLOGY.md](../docs/LANGUAGE_AND_TERMINOLOGY.md).
 
+### Inventory integration (first version, approved 2026-12-09)
+
+When `INVENTORY` is enabled, POS provides the following, defined in [scopes/INVENTORY.md](INVENTORY.md#pos-integration-contract) and [ADR 0006](../docs/adr/0006-operational-application-composition-and-fact-integration.md). All are additive and shown only to Inventory-active tenants; Sale pricing, commission, and the finalize path are unchanged.
+
+- a read contract of finalized Sale facts, reversals with their outcome, and actual material usage, ordered by a stable position, with an additive index `sales (tenantId, finalizedAt)`;
+- a structured reversal outcome, "was the service actually performed?", recorded with the reversal of a Sale that has Service materials;
+- an actual material usage record per Service line before finalize (standard and actual side by side, with reason and actor), permission `sales:record-material-usage`; it never changes price or commission;
+- a unit and conversion factor snapshot on `SaleLineComponent`;
+- a stock warning while selling, read from the Inventory projection (presentation only);
+- an additive module-mount point in the Operational application for the `inventory-ops` package.
+
 ## Deferred / Future
 
-- Inventory integration beyond currently accepted behavior;
+- Inventory integration beyond the first version above;
 - Workshop integration;
 - other domains not explicitly activated by the current task.
 

@@ -154,7 +154,7 @@ For frontend/UI work, discover, read, and apply both `frontend-design` and `ui-u
 | [CUSTOMER_MEMBERSHIP.md](CUSTOMER_MEMBERSHIP.md) | `PARTIAL` | Customer directory, Membership and Loyalty subset accepted in `dev`; wider suite remains bounded. |
 | [PROMOTION_COMMERCIAL.md](PROMOTION_COMMERCIAL.md) | `PARTIAL` | Monetary discounts and member eligibility accepted in `dev`; campaign points modifiers remain deferred. |
 | [TAX_FISCAL.md](TAX_FISCAL.md) | `PARTIAL` | Business-level tax configuration and transaction/report facts accepted in `dev`; wider fiscal engine remains future. |
-| [INVENTORY.md](INVENTORY.md) | `PLANNED` | Business domain boundary reserved. |
+| [INVENTORY.md](INVENTORY.md) | `NEXT` | Business domain; sold as a basic add-on to POS offerings or as a standalone product. Scope approved 2026-12-03. No Runtime implementation yet. |
 | [WORKSHOP.md](WORKSHOP.md) | `PARTIAL` | Work Order execution/billing-validation subset accepted in `dev-workshop`; wider integrations remain future. |
 | [SCHEDULING.md](SCHEDULING.md) | `NEXT` | Business domain; Service Appointment scope defined. No Runtime implementation verified on `main`, `dev`, or `dev-workshop` (2026-10-27). |
 

@@ -138,6 +138,7 @@ The approved Finance architecture is:
 - An Operational Expense requester may view only their own requests. The backend, using the authenticated actor, enforces that restriction; UI filtering is insufficient.
 - Approval of a Cash-source Expense creates exactly one linked `CASH_OUT` Cash Movement atomically. Approval of a Bank- or E-Wallet-source Expense creates no fake Cash Movement.
 - Cash Movement is not a generic Expense and an Expense-linked Cash Movement must not be double-counted as a second realized expense.
+- **Stock purchase category (approved 2026-12-09, with Inventory):** Finance provides a reserved expense category for stock purchases (shown as "Pembelian persediaan"). An Expense in that category may reference an Inventory purchase order or receipt (optional). When `INVENTORY` is enabled, reporting treats it as cash spent on stock, not as an operating expense, because its cost reaches profit through Inventory HPP ([scopes/INVENTORY.md](INVENTORY.md#stock-purchases-and-expenses)). The category is available whether or not Inventory is enabled; supplier payables stay deferred.
 - This lock does not introduce a General Ledger, chart of accounts, or a broader Accounting domain.
 
 Existing implementation/migration behavior is reuse source only. It must be corrected or extended through explicit implementation work; historical source presence does not override this architecture lock.

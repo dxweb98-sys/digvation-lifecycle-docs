@@ -116,6 +116,8 @@ A genuine cross-domain report is allowed only with an explicit projection/analyt
 
 Do not produce a cross-domain report by directly joining another domain's tables from the UI, the shared Reporting layer, or an unrelated service. Cross-domain business-performance reporting must consume explicit projections from each owning authority.
 
+**With Inventory (approved 2026-12-09):** when `INVENTORY` is enabled, business performance composes sales (POS), HPP from Inventory movement cost snapshots, gross profit, operating expenses (Finance) **excluding** the stock purchase category, and cash spent on stock shown separately ([scopes/INVENTORY.md](INVENTORY.md#stock-purchases-and-expenses)). Without Inventory, accepted report behavior is unchanged. Costs and values follow `inventory:read-cost`.
+
 ## Backoffice Contribution
 
 Dashboard and Reports primarily live in Backoffice.

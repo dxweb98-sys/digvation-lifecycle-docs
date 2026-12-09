@@ -20,6 +20,18 @@ Do not implement directly on stable or integration branches unless the user expl
 
 Do not create client-specific source branches.
 
+### Feature integration branch for a multi-unit product version
+
+When one product version is delivered as several approved work units that must reach `dev` together (first case: Inventory first version, product owner 2026-12-09):
+
+- design first: before any work unit with UI starts, the screens of the version are designed and approved by the product owner (boards plus a copy table that is the authority for every text); the approved design is committed to the Web repository under `docs/design/<product>/` through its own work-unit branch, and UI units implement against it. Backend units follow the scope contract and start after the design is approved, so the product owner can test against a known picture;
+- create one integration branch from the latest accepted `dev`, named for the product responsibility (for example `feat/inventory`);
+- create each work-unit branch from the integration branch with a responsibility name that does not nest under it (for example `feat/inventory-stock-core`, not `feat/inventory/stock-core`, which Git cannot hold next to `feat/inventory`);
+- after manual review and explicit merge approval, squash merge each work unit into the integration branch;
+- bring later `dev` changes into the integration branch by merging `dev` into it (no rebase of the shared integration branch);
+- merge the integration branch into `dev` only after every work unit of that version is accepted, with explicit approval, as a merge commit so the per-unit squashed commits stay visible; promotion to `stage` and `main` then follows the normal flow;
+- each Git write (branch creation on `origin`, push, merge) still needs its own explicit approval.
+
 ## 2. Branch naming
 
 Use responsibility-oriented names:
@@ -94,6 +106,34 @@ Accepted feature/fix PRs use an explicitly approved squash merge into the approp
 One explicit instruction may name multiple operations, but an agent must not infer later approvals from earlier ones. Implementation approval is not commit/push approval; manual acceptance is not PR/merge approval; merging to development or production `main` is not deployment approval. Database and infrastructure writes retain their own applicable authorization boundaries.
 
 Do not start the next roadmap item automatically.
+
+### Work tracking and working sessions
+
+Adopted by the product owner on 2026-12-09 (first case: Inventory). Linear (team DIG) tracks delivery; it never authorizes scope, which stays in `scopes/` and ADRs.
+
+- **One project per product or domain.** Its description states the authority, the milestones, and how work runs.
+- **Milestones follow releases and steps, in order:** `Release N · 0. Docs and design`, `Release N · 1. Backend (Runtime)`, `Release N · 2. Frontend (Web)`, `Release N · 3. End-to-end test and merge`, then `Release N+1 · <topic>` for approved scope after the release, and `Ideas · not scheduled` for ideas without a decision. A release maps to one feature integration branch (§1).
+- **One issue per work unit**, with repository, unit branch, goal, scope and out-of-scope pointing to the scope contract, and blocking relations that give the order.
+- **Status meaning:**
+
+| Status | Meaning |
+| --- | --- |
+| Backlog | Not ready: blocked or waiting its turn |
+| Todo | Ready; the prompt can be issued |
+| In Progress | The agent or designer is working |
+| Ready For QA | `READY_FOR_MANUAL_REVIEW`; waiting for the product owner |
+| Revision | Rejected; findings in a comment; same branch |
+| QA Done | Approved and squash merged into the integration branch |
+| Ready For Realease | The integration branch is merged into `dev` |
+| Realeased | In production |
+| Blocked | Stopped on a decision or missing authority; reason in a comment |
+
+- **Working sessions, one context each:**
+  - the **discussion chat** decides architecture, scope changes, and findings, and writes approved decisions to this repository;
+  - the **orchestration chat** of a release issues each implementation prompt (`CLAUDE.md` §9), reviews the agent report against the issue, scope, and design, keeps the issue status current, and sends anything outside the active unit back to the discussion chat;
+  - **one fresh Claude Code session per work unit**, design units included, started from the lifecycle root.
+- **Findings:** a finding outside the active unit becomes a Backlog issue in the project without a milestone, with a comment naming where it was found. It joins a release only after the discussion chat approves it and the scope contract is updated.
+- **Issue hygiene:** delete superseded issues instead of keeping them as Duplicate or Canceled, and keep ideas only when they are likely to be activated; the scope contract keeps the full deferred list. The free plan counts every non-archived issue.
 
 ## 5. Cross-repository vertical slice
 

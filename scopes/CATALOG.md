@@ -67,6 +67,8 @@ Do not silently make Catalog a universal pricing/discount engine.
 
 Catalog owns the accepted reusable Service composition configuration: Service defaults, Service-Variant overrides, component quantities, and included/follow-current/fixed component pricing. POS owns the captured Sale component/price facts and execution outcome; Inventory stock remains a separate authority.
 
+**BOM line unit (approved 2026-12-09):** a composition line may name the unit of its quantity: any packaging unit of the component item's chain or a standard unit of its measure type, as defined by Inventory ([scopes/INVENTORY.md](INVENTORY.md#bom-line-units)). The unit is optional; an empty unit means the component's base unit, so existing compositions stay valid. Catalog stores the unit with the line; units, conversions, and consumption remain Inventory authority. Composition import is delivered alongside the Inventory spreadsheet import.
+
 The optional capability is `CATALOG_SERVICE_COMPOSITION`. Current Dedicated-first modern manifests declare `capabilities.CATALOG.SERVICE_COMPOSITION` explicitly true/false; explicit flat capabilities must include the key to grant it. The supported configuration modes and legacy defaults are owned by [ECOSYSTEM_ARCHITECTURE.md](../standards/ECOSYSTEM_ARCHITECTURE.md).
 
 In the accepted `dev` baseline, OFF rejects new/replacement BOM configuration while existing compositions remain readable/executable under normal Service/POS permissions and selling capability checks. Services without BOM remain saleable. Do not treat OFF as permission to erase historical components or as disabling all Service sales. Component references do not grant Product selling or Inventory capability.
