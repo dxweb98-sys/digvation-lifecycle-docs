@@ -57,6 +57,14 @@ Catalog Item / Service
 
 ## Pricing Boundary
 
+### Location pricing policy (PO decision, 2026-12-11)
+
+A tenant with one active business location uses general Catalog base prices. Location-specific price configuration is available only when `MULTI_BRANCH` is granted and the tenant has more than one active business location, determined from authoritative tenant configuration rather than the locations visible to an individual user. Products, Services, Variants and Service composition component pricing follow the same policy. Locations inherit general prices unless an explicit location price applies; existing multi-location precedence remains in effect. Inventory and application placement do not govern Catalog pricing, and historical transaction snapshots remain unchanged.
+
+Existing single-location overrides require an explicit reconciliation policy and approval before persisted data or customer selling prices are changed. This decision does not itself authorize a migration or silent removal of overrides.
+
+The PO-approved reconciliation policy inventories overrides by item, variant, currency and effective period; preserves the current effective selling price and historical snapshots; and presents each conflict for approval before audited changes align the general price and retire the override. Approval of this policy does not authorize execution against a maintained database.
+
 Catalog may hold reusable/base/list-price configuration only if current accepted architecture assigns that responsibility here.
 
 The final transaction price, discounts, promotions, tax outcome, and monetary snapshots remain backend-authoritative in the owning transactional capability.
