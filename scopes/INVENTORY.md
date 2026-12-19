@@ -23,7 +23,7 @@ Inventory is available only when the effective entitlement set grants the `INVEN
 | Grant | Code | Kind | Basic add-on | Inventory product |
 | --- | --- | --- | --- | --- |
 | Stock core (this whole contract except the rows below), including every unit type and tracking method | `INVENTORY` | Domain | Yes | Yes |
-| Suppliers and purchase orders | `INVENTORY_PURCHASING` | Capability | Optional, granted separately | Yes |
+| Purchase orders (the supplier list itself is part of stock core) | `INVENTORY_PURCHASING` | Capability | Optional, granted separately | Yes |
 | Transfers between locations | `INVENTORY_TRANSFER` | Capability | No | Yes |
 | Inventory operational application | `INVENTORY_APP` | Application | Yes | Yes |
 
@@ -56,13 +56,13 @@ Verified in Business Runtime `dev` `87af4a3` (2026-12-03) and re-verified at `9d
 - **Stock ledger:** immutable movements with type, quantity in the base unit, unit and conversion factor used, location, unit cost, source reference, actor, reason, and time. Corrections are compensating movements, never edits.
 - **Stock balance** per item or variant per location, derived from the ledger.
 - **Valuation:** see [Costing](#costing). Every issue movement snapshots the cost used.
-- **Stock receipt** (manual): items received into a location, with quantity, unit, unit cost, and optional supplier reference.
+- **Stock receipt** (manual): items received into a location, with quantity, unit (any unit of the item, chosen per line and stored on the document), unit cost, and an optional supplier picked from the supplier list (a supplier is registered with full details: name, address, phone and other contact data). With one location the receipt form shows the location as read-only text; it becomes a selector when more than one location exists (2026-12-20). A user without `inventory:read-cost` saves a manual receipt as **waiting for price** (Indonesian "Menunggu harga"): a draft that does not change stock. A user with cost access completes the prices and posts it; stock increases then. A receipt against a purchase order takes its prices from the order and is never held (product owner decision 2026-12-09).
 - **Stock count** (opname): count document per location with lifecycle `DRAFT → COUNTING → POSTED` or `CANCELLED`; posting records variances as movements (see [Stock count control](#stock-count-control)).
-- **Stock adjustment** with a required reason (damage, loss, internal use, correction, material usage correction of a finalized Sale).
-- **Opening balance** for tenants starting Inventory, including existing POS tenants.
+- **Stock adjustment** with a direction (add or reduce) and a required reason (reduce: damaged, lost, internal use, correction; add: found again, return, correction; plus material usage correction of a finalized Sale). An adjustment takes no price (product owner decision 2026-12-20). Quantity added is valued at the item's current moving-average cost, so the average does not change; reduced quantity keeps the cost used at that moment. An item with no average cost (zero or negative balance and no earlier cost) cannot take an added adjustment until a price exists: it is saved as **waiting for price** like a receipt. Changing the cost without changing quantity is not in the first version. Purchases are recorded through a receipt, which carries the price; the opening balance keeps its own entry. Reasons are picked from an autocomplete: fixed system reasons (reduce: damaged, lost, internal use, correction; add: found again, return, correction) that reports and rules rely on, plus tenant reasons typed in the field and saved for reuse (decided 2026-12-20). Tenant reasons are renamed or deactivated in Inventory settings; there is no separate reason master page. A tenant reason cannot be deleted once used.
+- **Opening balance** for tenants starting Inventory, including existing POS tenants. One opening balance per item (or variant) and location; an opening balance waiting for price counts as the existing one. A wrong opening balance is corrected with an adjustment or a count (product owner decision 2026-12-09).
 - **Low-stock state** per item and location against minimum stock.
-- **Inventory settings:** costing method, module placement (compact or separate), notification preferences within the platform notification rules.
-- With `INVENTORY_PURCHASING`: **suppliers**, **purchase orders** (`DRAFT → ORDERED → PARTIALLY_RECEIVED → RECEIVED`, or `CANCELLED`), and receipts against a purchase order.
+- **Inventory settings:** costing method, module placement (first version has one value; a choice appears with the Inventory application), notification preferences within the platform notification rules.
+- **Suppliers** (name, address, phone and other contact data) belong to stock core so a manual receipt can reference one, without purchasing (product owner decision 2026-12-20). With `INVENTORY_PURCHASING`: **purchase orders** (`DRAFT → ORDERED → PARTIALLY_RECEIVED → RECEIVED`, or `CANCELLED`), and receipts against a purchase order.
 - With `INVENTORY_TRANSFER`: **transfers** (`DRAFT → IN_TRANSIT → RECEIVED`, or `CANCELLED`); dispatch and receipt post their own movements.
 
 Movement types: `OPENING_BALANCE`, `RECEIPT`, `PURCHASE_RECEIPT`, `SALE_ISSUE`, `SERVICE_CONSUMPTION`, `SALE_REVERSAL_RETURN`, `ADJUSTMENT`, `COUNT_VARIANCE`, `PERIODIC_CONSUMPTION`, `TRANSFER_OUT`, `TRANSFER_IN`.
@@ -151,7 +151,8 @@ Optional, only when the other domain is enabled:
 
 Menu **Persediaan**:
 
-- stock overview per location with low-stock and out-of-stock filters, quantity, and value;
+- stock overview per location with low-stock and out-of-stock filters, quantity, and value; one print icon button (tooltip "Cetak daftar stok sesuai filter") for the list as filtered, with the value column omitted without `inventory:read-cost`; no separate export on this page (decided 2026-12-20);
+- print of a stock count sheet (items with empty columns to fill in by hand on the shelf) from the stock count page (decided 2026-12-20); printing a single stock document is deferred;
 - stock settings on the Catalog item (tracking method, units and conversions, minimum stock), contributed by Inventory to the Catalog item page;
 - stock receipts, stock counts, adjustments, stock card (movement history);
 - opening balance entry and import;
@@ -165,10 +166,15 @@ All operational Inventory screens live in one `inventory-ops` module package (AD
 
 | Placement | POS application | Inventory application |
 | --- | --- | --- |
-| **Compact** (default; first version) | All Inventory modules the user is permitted to use: stock lookup, receive, count, purchase orders (with `INVENTORY_PURCHASING`) | Not needed |
-| **Separate** | Stock lookup and stock warning only | All Inventory modules |
+| **None in POS** (first version, decided 2026-12-20) | No Inventory menu. Stock lookup, receiving, counting, and purchase orders are managed only in Backoffice Persediaan | Not needed |
+| **Separate** (after the first version) | The four POS integrations below | All Inventory modules |
 
-Always in POS when Inventory is active, whatever the placement: the stock warning while selling, the reversal question, and actual material usage (see [POS integration contract](#pos-integration-contract)).
+Always in POS when Inventory is active (see [POS integration contract](#pos-integration-contract)):
+
+1. **Stock label** on a Product card: the quantity with its base unit (for example "3 pcs", "-2 pcs", or "Habis"), without a "Stock" or "Left" prefix.
+2. **Out-of-stock warning** when a Product recorded as out of stock is added to a sale (see [Stock warning and negative stock](#stock-warning-and-negative-stock)).
+3. **Optional actual material usage** on a Service line (see [Actual material usage per Sale](#actual-material-usage-per-sale)).
+4. **Reversal question** "was the service performed?" when cancelling a finalized Sale.
 
 The Inventory application (`INVENTORY_APP`) is built after the first version, from the same package, once the behavior-neutral `app-frame` extraction exists (ADR 0006 D3). A barcode-first or offline warehouse build remains deferred.
 
@@ -194,7 +200,7 @@ POS adds `sales:record-material-usage` (see [Actual material usage](#actual-mate
 Inventory projects movements from POS facts through a **POS read contract with a cursor** (ADR 0006 D7). The POS write path is not changed for this purpose.
 
 - POS exposes, per tenant, finalized Sale facts, reversals with their outcome, and actual material usage, ordered by a stable position (time and id). An additive index on `sales (tenantId, finalizedAt)` supports it; reversals already have `(tenantId, reversedAt)`.
-- Inventory keeps a cursor per tenant, reads with a safety lag and a small overlap (concurrent commits can land out of order), and applies each fact idempotently by a source reference unique per movement type and tenant (for example Sale line id or Sale component id). A retry or replay returns the first outcome.
+- Inventory keeps a fast cursor per tenant and location, reads with a safety lag and a small overlap, and applies each fact idempotently by a source reference unique per movement type and tenant. To recover commits that become visible beyond the overlap, Inventory also runs bounded recurring reconciliation over historical ranges since location activation, persisting its reconciliation progress and repeating completed cycles. Reconciliation preserves Sale-before-reversal ordering and the accepted count reconciliation and costing rules. No job execution requires a full historical scan.
 - A job runs every few seconds per tenant under a tenant lock, following the existing job pattern. Stock therefore updates seconds after a Sale, never blocking it.
 - Activation: the cursor of a location starts at its posted opening balance. **Sales finalized before activation are never projected** (product owner, 2026-12-09); activation is deployed outside business hours and announced to users.
 - The same fact contract can later be published through an outbox when other consumers (for example HRIS payroll or Finance) need push delivery.
@@ -223,7 +229,7 @@ When Inventory is active and the Sale has Service materials, the POS reversal fl
 
 ### Actual material usage per Sale
 
-- **Before finalize**, in POS on the Service line: a permitted user changes the quantity of a BOM material or adds a material not in the BOM, with a required reason (example: BOM 30 g colour, actual 45 g, "thick hair"). Permission `sales:record-material-usage` (default cashier, staff, manager, owner).
+- **Before finalize**, in POS on the Service line: recording is **optional**. The standard (BOM) materials are consumed automatically when the Service completes. A permitted user may change the **actual quantity** of a BOM material, with a reason when it differs (example: BOM 30 g colour, actual 45 g, "thick hair"). A material not in the BOM cannot be added in POS; the BOM is changed in Backoffice Catalog. The card appears only when the Service has BOM materials (product owner decision 2026-12-20). Permission `sales:record-material-usage` is available through existing tenant role management. Owner retains access through the existing OWNER authority. Tenants explicitly configure this permission for other roles; existing customized roles are not modified automatically.
 - **After finalize:** an Inventory adjustment that references the Sale and its Service line, so it stays linked to the service and performer in reports. Permission `inventory:adjust`. The finalized Sale is never changed.
 - Affects stock and HPP only; never the customer price or commission. Materials charged separately keep using the existing line replacement and additional Products.
 - Standard (BOM) and actual quantities are stored side by side, in a new POS-owned usage record; `SaleLineComponent` is not changed and no component source is added.
@@ -232,7 +238,7 @@ When Inventory is active and the Sale has Service materials, the POS reversal fl
 ### Stock warning and negative stock
 
 - A **POS fact is never refused by Inventory.** Sales and services are never blocked for stock. Issue and consumption are always recorded, even below zero.
-- POS shows a stock warning while selling (presentation from the Inventory projection, for example "Hair colour X: 20 ml left" or "out of stock"); the cashier can continue.
+- POS shows the stock label on Product cards and a warning toast when a Product recorded as out of stock is added (presentation from the Inventory projection); the cashier can continue and the sale is never blocked (product owner decision 2026-12-20).
 - When a balance becomes negative, owner and manager receive a notification. The next count corrects the balance.
 - **Movements started inside Inventory** (adjustment out, transfer dispatch) are refused when they would take the balance below zero.
 - Blocking the sale of directly sold retail Products when out of stock remains deferred (tenant setting).
@@ -256,7 +262,7 @@ A stock purchase paid through a Finance Expense must not be counted twice (as an
 ## Dashboard Projection
 
 - low-stock and out-of-stock counts;
-- stock value per location (with `inventory:read-cost`);
+- stock value per location (with `inventory:read-cost`). Summary cards write the amount in words from 1 million up (`Rp 3,22 juta`, `Rp 1,28 miliar`, `Rp 2,5 triliun`) with the exact amount on a second line (`Tepatnya Rp 3.215.750`); below 1 million the full amount is shown. Tables always show the full amount;
 - top consumed or sold items.
 
 ## Report Projection
@@ -273,15 +279,15 @@ A stock purchase paid through a Finance Expense must not be counted twice (as an
 
 ### First version (approved 2026-12-09)
 
-Used inside the POS Salon application (Nova) with module placement **compact**, plus Backoffice **Persediaan**. Everything is built host-agnostic so it moves to the Inventory application without rework. Work order:
+Managed in Backoffice **Persediaan**; POS Salon (Nova) carries only the four POS integrations in [Operational Contribution](#operational-contribution) and has no Inventory menu (decided 2026-12-20). Everything is built host-agnostic so it moves to the Inventory application without rework. Work order:
 
 0. **Design:** every first-version screen (Backoffice, POS, reports) with its copy table, approved by the product owner before items 1 to 7 start, and committed to Business Web `docs/design/inventory/` ([DELIVERY_RELEASE_STANDARD.md](../standards/DELIVERY_RELEASE_STANDARD.md) §1).
 1. **Stock core:** grant codes and manifest keys, permissions, stock profile, units (including BOM line units), tracking methods, minimum stock, costing method setting, stock ledger, balance per location, moving-average valuation, opening balance, manual receipt, adjustment with reason, stock count with control, periodic-consumption posting. Spreadsheet import of stock profiles with units and of opening balances; composition import is a Catalog addition delivered alongside it.
 2. **POS integration:** POS read contract and index, cursor projection, reversal outcome, actual material usage record, negative-balance and low-stock notifications.
-3. **Purchasing** (`INVENTORY_PURCHASING`): suppliers, purchase orders in any unit of the item, receipts against an order (partial, and in a unit other than the order's). Manual receipt never requires a purchase order.
+3. **Purchasing** (`INVENTORY_PURCHASING`): purchase orders in any unit of the item, receipts against an order (partial, and in a unit other than the order's). Manual receipt never requires a purchase order.
 4. **Finance:** the reserved stock purchase expense category and optional reference to a purchase order or receipt.
 5. **Backoffice Persediaan** and Inventory settings, including Catalog item stock settings and BOM line units.
-6. **POS (Web):** additive module-mount point in `apps/operational`, `inventory-ops` package (headless core and web UI), stock warning, reversal question, actual material usage.
+6. **POS (Web):** stock label on Product cards, out-of-stock warning, optional actual material usage on Service lines, and the reversal question. No Inventory menu in POS; the `inventory-ops` module package and its mount point wait for the Inventory application.
 7. **Reports:** stock card, standard against actual (per service and performer), voided after work started, count variance, HPP and gross margin, purchasing reports, and the business performance split of stock purchases.
 
 Location-ready data with single-location presentation; multiple locations under `MULTI_BRANCH`.
