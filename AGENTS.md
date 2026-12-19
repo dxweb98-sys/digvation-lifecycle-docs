@@ -438,6 +438,9 @@ Read:
 - `docs/CURRENT_PLATFORM.md` when a decision depends on what is currently implemented, released, or deployed (re-verify time-sensitive facts);
 - `docs/LANGUAGE_AND_TERMINOLOGY.md` when interpreting Indonesian product/UI terms;
 - `standards/DELIVERY_RELEASE_STANDARD.md` at commit/merge/version/release/deploy gates;
+- `standards/SDLC_OPERATING_STANDARD.md` when planning a feature end to end, assigning roles, or using the tracker (approval gates G1 to G7, tracker pattern in §7.5);
+- `standards/DELIVERY_RELEASE_STANDARD.md` §5A when assigning or handing over a Runtime or Web developer work unit;
+- `standards/DELIVERY_RELEASE_STANDARD.md` §5B when assigning, receiving, reviewing or routing a cross-role specialist handoff; use its shared role ownership, readiness, evidence, routing and authorization requirements without repeating unrelated discovery;
 - `standards/INFRASTRUCTURE_STANDARD.md` for server, Installation, ingress, backup, monitoring, migration, or client-managed infrastructure work;
 - `standards/CLIENT_INSTALLATION_STANDARD.md` for client onboarding, Dedicated Digvation infra, Dedicated client infra, SaaS, handover, or Installation production acceptance;
 - `standards/SECURITY_ACCEPTANCE_STANDARD.md` for security-sensitive work and production security acceptance;

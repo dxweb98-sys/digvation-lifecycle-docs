@@ -156,7 +156,7 @@ Menu **Persediaan**:
 - stock settings on the Catalog item (tracking method, units and conversions, minimum stock), contributed by Inventory to the Catalog item page;
 - stock receipts, stock counts, adjustments, stock card (movement history);
 - opening balance entry and import;
-- with `INVENTORY_PURCHASING`: suppliers and purchase orders;
+- with `INVENTORY_PURCHASING`: purchase orders (suppliers are stock core);
 - with `INVENTORY_TRANSFER`: transfers;
 - Inventory settings: costing method, module placement.
 
@@ -188,7 +188,7 @@ The Inventory application (`INVENTORY_APP`) is built after the first version, fr
 | `inventory:count` | Enter count quantities | Staff, manager, owner |
 | `inventory:count-post` | Post a count | Manager, owner |
 | `inventory:adjust` | Adjustments, including material usage correction after finalize | Manager, owner |
-| `inventory:purchase` | Suppliers and purchase orders | Manager, owner |
+| `inventory:purchase` | Purchase orders and receipts against an order (suppliers are stock core) | Manager, owner |
 | `inventory:configure` | Stock profiles, units, tracking method, placement; costing method change is owner-only | Manager, owner |
 
 POS adds `sales:record-material-usage` (see [Actual material usage](#actual-material-usage-per-sale)). Default role assignments are defaults only; tenants change them through the existing role management. Any response or screen without `inventory:read-cost` hides costs and values.

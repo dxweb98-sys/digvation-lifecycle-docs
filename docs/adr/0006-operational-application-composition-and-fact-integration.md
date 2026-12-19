@@ -36,6 +36,8 @@ Where a domain's modules appear is a tenant setting, not code:
 
 Entitlement decides which modules exist, placement decides where they appear, and permissions decide who sees them. Placement never grants a feature. The client chooses at onboarding (default compact) and can switch later without migration.
 
+**Amendment, 2026-12-20 (product owner):** for the first Inventory version, no operational Inventory menu appears in POS. Stock work is managed only in Backoffice Persediaan, and POS carries only the integrations in [scopes/INVENTORY.md](../../scopes/INVENTORY.md#operational-contribution): stock label, out-of-stock warning, optional actual material usage, and the reversal question. The compact option is therefore not offered until the Inventory application exists; this decision on placement does not change D3 or D5.
+
 ### D5. Domain APIs never authorize on the host application
 
 Runtime domain APIs authorize on the domain grant, capability grants, permissions, tenant, and location. They do not depend on which application sent the request, so a module can move between host applications without backend changes. ADR 0001 application grants remain required for application access and for behavior that is genuinely exclusive to one application.
