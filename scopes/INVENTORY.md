@@ -189,7 +189,7 @@ The Inventory application (`INVENTORY_APP`) is built after the first version, fr
 | `inventory:count` | Enter count quantities | Staff, manager, owner |
 | `inventory:count-post` | Post a count | Manager, owner |
 | `inventory:adjust` | Adjustments, including material usage correction after finalize | Manager, owner |
-| `inventory:purchase` | Purchase orders and receipts against an order (suppliers are stock core) | Manager, owner |
+| `inventory:purchase` | Purchase orders and receipts against an order (suppliers are stock core); creating or editing an order also requires `inventory:read-cost` because an order carries prices | Manager, owner |
 | `inventory:configure` | Stock profiles, units, tracking method, placement; costing method change is owner-only | Manager, owner |
 
 POS adds `sales:record-material-usage` (see [Actual material usage](#actual-material-usage-per-sale)). Default role assignments are defaults only; tenants change them through the existing role management. Any response or screen without `inventory:read-cost` hides costs and values.
