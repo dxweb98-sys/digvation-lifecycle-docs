@@ -23,8 +23,8 @@ Statuses: `IMPLEMENTED`, `IN_PROGRESS`, `PLANNED`, `DEFERRED`, `DEPRECATED`, `UN
 
 | Component | Release (source) | Deployment evidence |
 | --- | --- | --- |
-| Business Runtime | `v1.6.1` = `main` `f91f3a78`, released 2026-10-23. `dev` has no commits that `main` lacks. | Production image publish workflow succeeded 2026-10-23. Client Installation rollout: `UNVERIFIED` (no canonical Installation record). |
-| Business Web | `v1.6.1` = `main` `d7e3234c`, released 2026-10-23. `dev` has no commits that `main` lacks. | Same as Runtime: images published; rollout `UNVERIFIED`. |
+| Business Runtime | `v1.7.0` = `main` `e13f3389`, tagged 2026-12-08 (previous `v1.6.1`, 2026-10-23). `dev` has no commits that `main` lacks, but `main` has 33 commits that `dev` lacks (re-verified 2026-12-24); reconcile before the next release. `package.json` and `/health` still report `0.4.0`. | Production image publish workflow succeeded for `v1.6.1` (2026-10-23); not re-checked for `v1.7.0`. Client Installation rollout: `UNVERIFIED` (no canonical Installation record). |
+| Business Web | `v1.7.0` = `main` `6d3c85f3`, tagged 2026-12-08 (previous `v1.6.1`, 2026-10-23). `dev` has no commits that `main` lacks, but `main` has 46 commits that `dev` lacks (re-verified 2026-12-24); reconcile before the next release. `package.json` is `0.0.0`; Backoffice reports `0.1.0-alpha.3`, Operational `0.1.0-alpha.2`. | Same as Runtime: images published for `v1.6.1`; `v1.7.0` and rollout `UNVERIFIED`. |
 | Workshop lane (Runtime/Web `dev-workshop`) | Not in any release. Runtime `dev-workshop` head `3777e99a` (2026-09-30). | None. |
 | CORE API (`core-v2`) / CORE UI | No GitHub releases. Integration branch `digvation-core-dev` (old model, reference only); the active rebuild is `core-v2` `refactor/core-clean` `00920dc` and `digvation-core-ui` `refactor/core-ui-clean` (2026-11-23). | `UNVERIFIED`. |
 | Infrastructure | No releases. Dedicated lifecycle tooling on `feat/dedicated-lifecycle-source`; canonical Installation records only for `dgv-lab` (`lab-0.1.0`, `lab-0.1.1`). | Lab only. |
