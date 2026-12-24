@@ -20,6 +20,8 @@ Do not implement directly on stable or integration branches unless the user expl
 
 Do not create client-specific source branches.
 
+After a promotion to `stage` or `main`, bring that release history back so `dev` is never behind `main`. Use a merge commit (a squash leaves `dev` behind again). When file content is identical this changes no files.
+
 ### Feature integration branch for a multi-unit product version
 
 When one product version is delivered as several approved work units that must reach `dev` together (first case: Inventory first version, product owner 2026-12-09):
@@ -936,6 +938,18 @@ General classification:
 
 Pre-release versions such as `0.x.y-alpha.n` / `-rc.n` are allowed when the repository release strategy uses them.
 
+### 8A. Version bump before a production release
+
+Product owner decision, 2026-12-24.
+
+- Every deployable owns its own SemVer: the Runtime service, each frontend app (for example Backoffice, Operational) and every future app. Future products (a POS variant for another business type, Inventory, HRIS, Membership/Loyalty) live in their own repositories with their own versions. One repository version does not stand for several deployables.
+- The version in the deployable's `package.json` is the release version. It is what `/health`, the About/Diagnostics surface, the image tag and the release record show. There is no second number.
+- Bump only what changed. A deployable with no source change since its last release keeps its version. If only Runtime changed, only Runtime is bumped; if only Operational changed, only Operational.
+- A release is not ready until the version of every changed deployable is bumped, in a `chore(release): prepare X.Y.Z` commit made before the release candidate is locked (§11). The release gate (§12) must fail when a deployable changed since its last released version and its version is unchanged, or when the version already exists as a release.
+- Any agent that prepares or hands over a release states, per deployable: changed since last release (yes/no), previous version, new version, and bump class (PATCH, MINOR, MAJOR). A missing line blocks the handoff.
+- For a repository that hosts several deployables, release tags and image tags name the component and its version. Existing repository-level tags (for example `v1.7.0`) stay as history.
+- Baseline: before this rule, `package.json` versions (Runtime `0.4.0`, Web `0.0.0`, Backoffice `0.1.0-alpha.3`, Operational `0.1.0-alpha.2`) did not follow the release tags (`v1.7.0`). The first release after this rule sets each deployable's baseline by product owner decision.
+
 ## 9. Application version != API namespace
 
 Do not use API namespace as deployed app version.
@@ -1122,6 +1136,21 @@ Server owns runtime state such as:
 - logs.
 
 Source control remains the code authority.
+
+### 18A. Zero downtime and protection of running data
+
+Product owner requirement (2026-12-24): a release must not interrupt a running version and must not damage data that version is using. Zero downtime is the target for every production rollout. It is a claim that needs evidence (SDLC_OPERATING_STANDARD, release strategy): capacity, traffic switching, health checks, migration compatibility and rollback. Where a release cannot meet it, say so before approval and name the maintenance window.
+
+- **Old and new versions run side by side.** During a rollout the previous version keeps serving until the new one is healthy. Switch traffic only after the health and readiness checks pass (rolling, blue-green or canary, chosen per release).
+- **Migrations are backward compatible (expand, then contract).**
+  - Expand release: add tables, columns (nullable or defaulted), indexes and endpoints. The previous version must keep working against the expanded schema.
+  - Contract release: remove or tighten something only after no running version uses it, in a later release.
+  - Never rename, drop, retype or tighten a column, constraint or enum value that a running version reads or writes, in the same release that stops using it.
+  - Backfill in bounded batches. Do not hold long locks on busy tables.
+- **Runtime before Web, and additive contracts.** Add a Runtime endpoint or field first, keep the old one until no Web version calls it, then remove it in a later release. Web must tolerate a Runtime that does not have the new field yet.
+- **Running data is never rewritten silently.** Existing snapshots, ledgers, documents and configuration keep their meaning. A change that alters historical values needs its own approved migration with a rollback or forward-fix plan.
+- **Rollback stays possible** (see §20): the previous artifact must still work against the migrated schema until the contract step.
+- **Evidence before production:** the staging run (§16) exercises the real migration path from the previous version's schema, with the previous version still serving, and records the result.
 
 ## 19. Post-deploy verification
 
