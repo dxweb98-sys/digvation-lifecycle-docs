@@ -43,6 +43,7 @@ NEXT TO DEFINE / DELIVER BY EXPLICIT TASK
 - Scheduling (Service Appointment)
 
 PLANNED, NOT YET IMPLEMENTATION AUTHORITY
+- Projects (customer work from brief to handover, see ../scopes/PROJECTS.md)
 - later business domains
 ```
 
