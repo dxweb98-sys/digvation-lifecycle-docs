@@ -152,14 +152,26 @@ Optional, only when the other domain is enabled:
 
 Menu **Persediaan**:
 
-- stock overview per location with low-stock and out-of-stock filters, quantity, and value; one print icon button (tooltip "Cetak daftar stok sesuai filter") for the list as filtered, with the value column omitted without `inventory:read-cost`; no separate export on this page (decided 2026-12-20);
-- print of a stock count sheet (items with empty columns to fill in by hand on the shelf) from the stock count page (decided 2026-12-20); printing a single stock document is deferred;
+- stock overview per location with low-stock, out-of-stock and negative-balance filters, quantities and authorized values;
+- list exports and operational document printing as defined below;
 - stock settings on the Catalog item (tracking method, units and conversions, minimum stock), contributed by Inventory to the Catalog item page;
 - stock receipts, stock counts, adjustments, stock card (movement history);
 - opening balance entry and import;
 - with `INVENTORY_PURCHASING`: purchase orders (suppliers are stock core);
 - with `INVENTORY_TRANSFER`: transfers;
 - Inventory settings: costing method, module placement.
+
+### Inventory export and print
+
+Shared Backoffice offers **Ekspor** on Stock Overview, item movement history, document history, stock counts, suppliers and purchase order lists. PDF opens a preview with download and print actions. Excel downloads a formatted XLSX workbook. **Cetak** opens a server-generated PDF for a physical count sheet, purchase order, goods receipt, opening balance or stock adjustment.
+
+Business Runtime generates the files. Inventory owns the authorized data, calculations, filters and document facts. Capture one consistent snapshot at execution start, keeping the original search, filters, location scope and ordering. Include all matching authorized records exactly once across pages. Preserve stored historical facts, identify current business identity when historical identity is unavailable and reject stale operational document versions.
+
+Apply existing domain read permissions, tenant, entitlement and location rules without an additional bulk-export permission. Recheck access at submission, execution, publication and retrieval. Without `inventory:read-cost`, omit all restricted financial fields and derived values, including hidden cells and formulas. Authorized purchase order readers can still print without prices, subtotals or totals. Physical count sheets always use blank count fields and omit system quantities, previous counts, variances and financial values.
+
+Small predictable requests may complete directly. Queue large or uncertain requests durably. Empty results produce no file. Reject requests above supported limits with guidance to narrow filters. Never truncate silently.
+
+Store completed files privately in Cloudflare R2 and serve them through authenticated Runtime access for 24 hours from readiness. Notify only the requester. Keep personal history under **Profil → Ekspor saya** for 30 days from submission. Temporary exports do not create a permanent archive. Existing Reporting exports and POS receipt behavior remain unchanged.
 
 ## Operational Contribution
 

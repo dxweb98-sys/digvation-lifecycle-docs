@@ -51,6 +51,54 @@ Use semantic CSS variables, never raw palette values, in application code:
 
 Operational (`apps/operational`) uses the same Design System and tokens with its own shell for live selling work. Optimize it for speed and clarity of the current action; do not port Backoffice density into it.
 
+## 4A. Spacing, typography, and density rules
+
+These rules apply to both design boards (FigCraft) and Web code. A board and its implementation must use the same numbers, so a value that is not on this page is a defect in either one.
+
+Basis: mature systems use one base unit, name every value, and keep the set small: [Atlassian](https://atlassian.design/foundations/spacing) (8px unit, tokens from 4px), [IBM Carbon](https://carbondesignsystem.com/elements/spacing/overview/) (2x grid, fixed tokens), [Shopify Polaris](https://polaris.shopify.com/design/layout/layout-tokens) (4px base, space tokens for padding, margin and gap only), [Material](https://m2.material.io/design/layout) (8dp components, 4dp type, line-height divisible by 4).
+
+**Spacing scale.** Padding, margin, and gap use only these values. Tailwind unit is 4px.
+
+| px | Tailwind | Use |
+| --- | --- | --- |
+| 4 | `1` | Icon to label, tight inline pairs |
+| 8 | `2` | Between related inline elements (chips, buttons), small stacks |
+| 12 | `3` | Compact row padding, label to value, gap between fields in a dense group |
+| 16 | `4` | Default card body padding, gap between fields, dialog body gaps |
+| 24 | `6` | Between cards and sections inside a page or dialog |
+| 36 | `9` | Between major blocks of a page |
+| 48 | `12` | Page-level separation, empty-state padding |
+
+- Not allowed in new work: arbitrary values (`p-[13px]`) and any value off the table above, including Tailwind steps `5`, `7`, `10`, `14`, `20`. The design file's variables `Space/2`, `6`, `10`, `20`, `28`, `32`, `40` and the page frame gutters in section 4 mirror Design System internals; they stay as they are but are not used for new spacing.
+- The design file carries this scale as variables in the `Digvation · Semantic` collection: `Space/4, 8, 12, 16, 24, 36, 48`, `Typography/Size/*`, `Typography/Line height/*`, `Typography/Weight/*`, `Size/Touch target` (44), and `Motion/Duration/*` (150, 250 ms). Bind to them; do not type the number by hand.
+- Spacing tokens apply to padding, margin, and gap. Do not use them to force a height or width.
+- Related items sit closer than unrelated ones: gap inside a group is smaller than the gap between groups.
+- Existing off-scale code is not rewritten wholesale. Fix it when the component is touched.
+
+**Type scale.** Use only these Tailwind sizes; their line-heights are already multiples of 4.
+
+| Role | Size | Weight |
+| --- | --- | --- |
+| Page title | `text-2xl` (24) | 700 |
+| Card or dialog title | `text-base` (16) | 600 |
+| Item name, row title | `text-sm` (14) | 600 |
+| Body, values | `text-sm` (14) | 400 or 500 |
+| Label, meta, caption | `text-xs` (12) | 500, `--color-text-muted` |
+| Money total, key figure | `text-base` to `text-xl` | 700 |
+
+- Not allowed: sizes below 12px, `text-[Npx]`, and weight 800. Money and quantity columns use `tabular-nums` and align right.
+- Muted text must still reach 4.5:1 contrast. Do not use a paler gray to look lighter.
+- At most three emphasis levels in one card: primary, secondary (muted), and label.
+
+**Containers and density.**
+- Radius, shadow, and color come from tokens in section 3. Borders are 1px.
+- No box inside a box. Show a state (for example an expanded row) with a tint on the whole row, not a nested bordered panel.
+- A clickable or expandable row shows an icon (chevron) at its right edge and is at least 44px tall.
+- Expand and collapse animates height in 150 to 250ms and honors `prefers-reduced-motion`.
+- Dense data screens (tables, line items) use the 12px row padding; forms and dialog bodies use 16px.
+
+**Boards.** In FigCraft, bind auto-layout padding and gap to the `Space/*` variables on the scale above, bind colors to `Color/*`, radius to `Radius/*`, and use the type roles above. Typing a raw number or hex that matches a variable is a finding. Before a board goes to approval, run `design.audit` on it (the file grid is 4) and fix `spacing.off-grid`, `color.contrast`, `type.sizes`, and `type.weight` findings. A new card that reports more than 5 font sizes is not ready.
+
 ## 5. Component patterns
 
 | Need | Use |

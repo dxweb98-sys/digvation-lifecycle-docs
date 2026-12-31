@@ -40,3 +40,6 @@ infra/**
 /business/digvation-business-web/
 /core/core-v2/
 /core/digvation-core-ui/
+
+# Local native FigCraft working master
+/design/master/*.figcraft
