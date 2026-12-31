@@ -26,7 +26,24 @@ After a promotion to `stage` or `main`, bring that release history back so `dev`
 
 When one product version is delivered as several approved work units that must reach `dev` together (first case: Inventory first version, product owner 2026-12-09):
 
-- design first: before any work unit with UI starts, the screens of the version are designed and approved by the product owner (boards plus a copy table that is the authority for every text); the approved design is committed to the Web repository under `docs/design/<product>/` through its own work-unit branch, and UI units implement against it. Backend units follow the scope contract and start after the design is approved, so the product owner can test against a known picture;
+- Design first. Before any work unit with UI starts, the
+  screens of the version are designed and approved by the
+  Product Owner, including the applicable boards and copy
+  table that is authoritative for every text. The native
+  design is maintained in the project-owned working master
+  at `design/master/Digvation Lifecycle.figcraft` relative
+  to the Lifecycle root. The approved revision and
+  feature-scoped approval evidence follow §5B.8. UI work
+  units implement against that approved design and copy.
+  Existing product-specific delivery artifacts, including
+  required copy tables and implementation references under
+  `docs/design/<product>/`, remain owned by the applicable
+  Web repository and follow the normal work-unit branch,
+  review and commit protocol when a repository change is
+  required. Keep native working master binaries outside
+  normal Git history. Backend units follow the scope
+  contract and start after the applicable design approval,
+  so the Product Owner can test against a known design.
 - create one integration branch from the latest accepted `dev`, named for the product responsibility (for example `feat/inventory`);
 - create each work-unit branch from the integration branch with a responsibility name that does not nest under it (for example `feat/inventory-stock-core`, not `feat/inventory/stock-core`, which Git cannot hold next to `feat/inventory`);
 - after manual review and explicit merge approval, squash merge each work unit into the integration branch;
@@ -601,6 +618,145 @@ The Designer returns the corrected revision to the Product Manager.
 Preserve previously passed acceptance results unless a changed revision, affected dependency or material new evidence invalidates them.
 
 Do not require the Product Owner to reconstruct specialist revision instructions.
+
+##### Native design master and revision identity
+
+The canonical native working design master is
+`design/master/Digvation Lifecycle.figcraft`, resolved
+from the Lifecycle orchestration root.
+
+Maintain one working master across products and experiences.
+Keep shared foundations, component libraries and design
+assets under the existing design ownership rules.
+
+The native working master is excluded from normal Git
+history. Approved repository-owned delivery artifacts
+continue to follow their existing repository and delivery
+contracts.
+
+For design handoffs and approvals, identify the applicable
+revision using available evidence such as:
+
+- canonical document path and identity;
+- native revision or version identifier where available;
+- saved document timestamp and SHA-256 when available;
+- affected page identity and stable board or component IDs;
+- applicable product, work unit and requirement references;
+- approved copy references;
+- changed states and responsive coverage;
+- Product Owner approval evidence and its scope.
+
+Use the existing tracker, approved handoff or applicable
+delivery record for this evidence. Do not create a separate
+revision document merely because the native file changed.
+
+Distinguish a saved document revision from an active
+document containing unsaved changes. A filesystem hash
+identifies the saved file only.
+
+When native revision evidence is unavailable, record the
+available content identity and the specific verification
+limitation. Do not infer approval of an unverified revision.
+
+##### Feature-scoped approval and shared design impact
+
+Product Owner design approval applies to the identified
+features, boards, interactions, responsive states and copy
+covered by the approval evidence.
+
+Preserve existing valid approvals and previously passed
+criteria unless a changed design, affected dependency or
+material new evidence invalidates them.
+
+A change to another feature in the same master document
+does not automatically invalidate unrelated approvals.
+
+A changed whole-document hash alone does not establish
+which features changed.
+
+For changes to shared component masters, styles, variables,
+tokens or reusable assets, identify the affected consumers
+and assess the actual impact on previously accepted designs.
+
+Route materially affected design behavior through the
+existing design review and revision process. Keep the
+review limited to the affected scope and necessary
+regressions.
+
+Preserve historical approval references when a newer
+revision supersedes part of an earlier approved design.
+Identify the superseded portion and the replacement
+evidence where available.
+
+Design approval does not independently establish technical
+architecture approval, implementation authorization,
+independent QA acceptance, integration acceptance or
+release authorization.
+
+##### Design preservation and recovery
+
+Coordinate one authorized writer for the working master
+at a time. Preserve concurrent and unsaved work before
+operations that could discard or overwrite content.
+
+Use a native preservation method when an authorized
+preservation operation must retain unsaved design changes.
+
+For an authorized filesystem recovery copy of a saved
+master:
+
+1. Verify the source identity and saved state.
+2. Select a unique destination that preserves existing
+   recovery copies.
+3. Copy the native document without changing the active
+   working document.
+4. Verify source and destination integrity using SHA-256
+   when filesystem access permits.
+5. Record the verification result and any limitations
+   through the existing handoff or delivery evidence.
+
+Use available recovery storage and tooling appropriate to
+the project. This standard does not require a particular
+backup provider, version-control extension or additional
+infrastructure.
+
+Consider a recovery copy before substantial shared-library
+changes, significant design restructuring, relocation or
+recovery, and at meaningful accepted milestones.
+
+Do not treat a recovery copy as a second working master.
+
+When recovery is necessary, preserve the affected source
+where possible, verify the selected recovery revision and
+assess relevant design content and dependencies before
+an authorized restoration.
+
+Do not overwrite the canonical working master or promote
+a recovery artifact without applicable authorization.
+
+If preservation or recovery access is unavailable, report
+the specific blocker. Do not bypass access controls or
+redirect the operation outside the authorized destination.
+
+##### Availability across environments
+
+A locally ignored native master is not distributed by
+Git clone, checkout or worktree creation.
+
+Agents working on other devices, worktrees or cloud
+environments must verify access to the intended document
+or sufficient approved design evidence.
+
+When live design access is unavailable, continue
+independent work supported by authoritative evidence
+and identify the dependent items that remain unverified.
+
+Do not create an additional working master merely to
+accommodate an agent, account or provider.
+
+These provisions apply through the existing design,
+revision, handoff, QA and delivery workflow. They introduce
+no separate permanent role or additional approval stage.
 
 #### 5B.9. Architecture handoff
 

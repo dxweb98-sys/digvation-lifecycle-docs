@@ -96,29 +96,51 @@ Default model: **TERRA MEDIUM**.
 ## 3. New Feature — Backend + Frontend Vertical Slice
 
 ```text
-Continue <PRODUCT> with <FEATURE NAME> as one backend/frontend vertical slice.
+Act as the Senior Fullstack Engineer for Digvation. I authorize local
+implementation and focused validation for this work unit.
+
+Work unit and Linear issue: <link>
+Repository and worktree: <absolute paths>
+Authorized scope and exclusions: <what may change and what to preserve>
+Approved design revision: <artifact, page/board/node, approval evidence, or N/A>
+Accepted technical contract: <owning domain and reference>
 
 Follow all applicable AGENTS.md instructions.
-Read the owning and directly integrated `scopes/<SCOPE>.md` contracts only.
+Follow `standards/DELIVERY_RELEASE_STANDARD.md` §§5A and 5B and read the
+materially relevant scope contracts. Verify branch, HEAD and accepted baseline.
 Use Codebase Memory MCP in each materially involved repository before broad exploration.
 For frontend/UI work, apply `standards/UI_UX_STANDARD.md`, discover/read/apply both `frontend-design` and `ui-ux-pro-max`, and preserve the Digvation Design System.
 
-First verify the current backend contract and classify:
-- NO_BACKEND_CHANGE
-or
-- ADDITIVE_BACKEND_WORK_REQUIRED
+Preserve the original acceptance-criteria IDs and wording. Verify existing
+behavior per criterion and implement only missing authorized behavior.
+Classify backend work as NO_BACKEND_CHANGE or ADDITIVE_BACKEND_WORK_REQUIRED.
+Use the verified domain contract and approved design revision for Web.
+Route material conflicts to the responsible owner, pause the affected work,
+and continue independent authorized work.
 
-Do not modify backend if the existing contract is sufficient.
+Run focused validation, including relevant browser checks for UI behavior.
+Return the requirement/status/evidence table, changed files, revision, actual
+check results, limitations, and precise manual review steps. Use the shared
+handoff footer. Return NO_CHANGES_REQUIRED if all applicable criteria already
+hold. Otherwise, stop at READY_FOR_MANUAL_REVIEW once implementation and scoped
+validation are complete. Follow the separate authorization gates for tracker
+writes, Git operations, migration execution, and deployment.
+```
 
-Then complete the frontend against the verified contract.
+Use the approved design handoff as a reference in the assignment above. The
+Designer returns the visual evidence to the Product Manager using the following
+fields and the routing from §5B.8. The PM reconciles the design with the original
+criteria and returns the approved package to the Lead. The Lead routes the
+applicable architecture gate and confirms implementation authorization before
+assigning the developer.
 
-Scope:
-<feature behavior>
-
-Run only the repository-scoped final validation required for repositories that changed.
-
-STOP for my manual review.
-Do not commit, push, merge, version, deploy, or start the next roadmap item.
+```text
+Work unit and Linear issue: <link>
+Acceptance criteria covered: <original IDs and wording or authoritative reference>
+Design revision and affected boards/nodes: <exact reference>
+States, interactions, viewports, and copy in scope: <details or references>
+Explicit exclusions and open decisions: <details or NONE>
+Visual approval status and evidence: <applicable status and reference>
 ```
 
 Default model: **TERRA MEDIUM**.

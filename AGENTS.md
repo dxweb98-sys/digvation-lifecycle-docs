@@ -4,6 +4,15 @@ This file applies to all Digvation repositories and applications under the `life
 
 Repository/app `AGENTS.md` files may add more specific rules but must not silently weaken this contract.
 
+## Local role selection
+
+When the user selects a Digvation role or focus in ordinary language (for example,
+“kamu sebagai PM” or “kamu Lead dan Architect”), follow **Role intake** in
+`.local-agents/AGENT_ASSIGNMENTS.md` at the Lifecycle root when available.
+Load the selected contracts and start read-only orientation in the same turn.
+Respect narrower requests and existing assignment boundaries. A role name alone
+grants no execution or dispatch authority.
+
 ## 1. Start from repository reality
 
 Before editing a repository:
@@ -513,6 +522,100 @@ Repository reality and the Digvation Design System remain authoritative.
 Prefer existing Digvation components, tokens, patterns, and dependencies.
 
 Do not introduce a new UI framework, component library, icon library, styling system, or dependency merely because the skill recommends one.
+
+### Native master design
+
+Digvation maintains one project-owned native working design
+master at:
+
+`design/master/Digvation Lifecycle.figcraft`
+
+Resolve this path from the Lifecycle orchestration root,
+independently of the current application repository,
+worktree, AI provider, account, operating-system username,
+or agent runtime.
+
+The master contains shared design foundations, component
+libraries, assets and product design pages.
+
+#### Discovery and access
+
+For work that depends on the current design:
+
+1. Identify the owning domain, experience and applicable
+   approved requirements.
+2. Resolve the canonical master path from the Lifecycle root.
+3. Use the available FigCraft integration to inspect the
+   active document when supported.
+4. Verify the active document identity against the canonical
+   path and applicable revision evidence.
+5. Locate the relevant pages, boards, components and stable
+   node identifiers.
+6. Check the applicable design approval and revision scope
+   before relying on the design for implementation or QA.
+
+A matching filename alone does not establish canonical
+document identity.
+
+Verify actual access for each required operation. Access to
+an open document does not establish permission to open,
+save, export or write arbitrary filesystem paths.
+
+Design inspection is read-only by default.
+
+Design content changes require explicit authorization for
+the affected work unit. An implementation assignment or
+read-only design inspection does not independently authorize
+design changes.
+
+Coordinate one active writer for the native master at a time.
+Other agents may perform read-only inspection where supported.
+Before writing, confirm the intended document and check for
+concurrent changes or unsaved work that could be lost.
+
+Do not create separate working masters per product,
+repository, agent, provider, account or worktree.
+
+#### Availability and recovery
+
+The native working master is local and excluded from normal
+Git history. Its presence is not guaranteed in another
+worktree, clone, device, sandbox or cloud-agent environment.
+
+If the master or required FigCraft access is unavailable:
+
+- report the unavailable capability and affected work;
+- use existing approved design evidence for independent
+  work when that evidence is sufficient;
+- mark unverified design claims explicitly;
+- stop only the dependent action when current native design
+  evidence or authorized write access is required.
+
+Do not silently substitute Downloads copies, historical
+repository files, recovery backups, exported documents or
+provider-specific folders as the canonical master.
+
+Do not install tools, change provider configuration,
+expand filesystem permissions or relocate the master
+without applicable authorization.
+
+Preserve existing design content, component libraries,
+assets and approval history.
+
+Protect unsaved work before relocation, recovery or any
+operation that could discard or overwrite it. Use an
+authorized native preservation method when unsaved changes
+must be retained.
+
+Recovery copies are separate preservation artifacts.
+Do not automatically promote a backup to the working master.
+
+Follow the design revision, approval and recovery rules in
+`standards/DELIVERY_RELEASE_STANDARD.md` §5B.8.
+
+These instructions retain the existing ownership,
+Product Owner approval, independent QA, implementation
+authorization and delivery boundaries.
 
 ### Pull request review feedback
 
