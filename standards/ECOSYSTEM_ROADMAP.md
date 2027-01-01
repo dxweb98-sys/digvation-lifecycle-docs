@@ -44,6 +44,7 @@ NEXT TO DEFINE / DELIVER BY EXPLICIT TASK
 
 PLANNED, NOT YET IMPLEMENTATION AUTHORITY
 - Projects (customer work from brief to handover, see ../scopes/PROJECTS.md)
+- Digvation Intelligence (shared add-on per brand, starting with read-only POS report comparisons in Backoffice, see ../scopes/INTELLIGENCE.md)
 - later business domains
 ```
 

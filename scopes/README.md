@@ -158,6 +158,7 @@ For frontend/UI work, discover, read, and apply both `frontend-design` and `ui-u
 | [WORKSHOP.md](WORKSHOP.md) | `PARTIAL` | Work Order execution/billing-validation subset accepted in `dev-workshop`; wider integrations remain future. |
 | [SCHEDULING.md](SCHEDULING.md) | `NEXT` | Business domain; Service Appointment scope defined. No Runtime implementation verified on `main`, `dev`, or `dev-workshop` (2026-10-27). |
 | [PROJECTS.md](PROJECTS.md) | `PLANNED` | Customer projects from brief to handover, including tasks, vendor commitments and material and payment plans. Standalone product proposed for Backoffice. |
+| [INTELLIGENCE.md](INTELLIGENCE.md) | `PLANNED` | Digvation Intelligence is planned as a shared business capability with optional add-ons per brand. Initial scope covers read-only comparison of POS reports in Backoffice. |
 
 This table is descriptive. Actual repository/source reality must still be verified before implementation. Since the 2026-10-16 reconciliation, Runtime/Web `dev` content was released as `v1.6.1` on `main` (2026-10-23); release and deployment evidence is tracked in [docs/CURRENT_PLATFORM.md](../docs/CURRENT_PLATFORM.md), not in this catalog.
 
