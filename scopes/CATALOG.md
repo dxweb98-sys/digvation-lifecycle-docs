@@ -177,6 +177,7 @@ Near-term Customer/Membership or Tax work may consume Catalog only where materia
 
 ## Integration Rules
 
+- **[AI Smart Import](INTELLIGENCE.md#ai-smart-import) (PLANNED).** Catalog validates and saves user-confirmed product identities, variants, categories and general selling prices under existing create, edit and pricing rules. Recheck duplicates and changed values before saving. The draft cannot overwrite an item or set a location override automatically. Catalog import works without Inventory. Stock units and packaging conversions belong to Inventory.
 - one reusable catalog identity/classification authority where concepts are truly shared;
 - domain extensions stay with the owning domain;
 - Inventory owns stock, not Catalog;
