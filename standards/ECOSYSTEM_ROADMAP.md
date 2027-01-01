@@ -44,7 +44,9 @@ NEXT TO DEFINE / DELIVER BY EXPLICIT TASK
 
 PLANNED, NOT YET IMPLEMENTATION AUTHORITY
 - Projects (customer work from brief to handover, see ../scopes/PROJECTS.md)
-- Digvation Intelligence (shared add-on per brand, starting with read-only POS report comparisons in Backoffice, see ../scopes/INTELLIGENCE.md)
+- Digvation Intelligence (shared add-ons per brand, see ../scopes/INTELLIGENCE.md)
+  - Business Assistant for read-only POS comparisons in Backoffice
+  - AI Smart Import for reviewed Catalog imports with optional Inventory settings
 - later business domains
 ```
 

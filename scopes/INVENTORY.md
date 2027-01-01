@@ -331,6 +331,7 @@ Later capabilities belong to the Inventory domain (new codes when scoped), not t
 
 ## Integration Rules
 
+- **[AI Smart Import](INTELLIGENCE.md#ai-smart-import) (PLANNED).** With `INVENTORY` and `inventory:configure`, a user may confirm reviewed stock profile settings for a resolved Catalog item or variant. Inventory validates units and item-specific packaging conversions. The measure type and base unit remain locked after the first movement. Pack contents never establish stock on hand. A selling price never establishes unit cost. Opening balances require the separate Inventory workflow. The planned spreadsheet imports for stock profiles and opening balances remain independent of Intelligence.
 - POS and other domains reach Inventory only through explicit contracts; no cross-domain repository or table access.
 - Inventory reacts to POS facts, never the reverse: POS does not wait on Inventory to finalize a Sale.
 - Every movement created from another domain carries a source reference that is unique per movement type and tenant; a retry or replay returns the first outcome.
